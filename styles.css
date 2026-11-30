@@ -227,6 +227,16 @@ a.cert-item:hover{transform:translateY(-3px);border-color:var(--accent)}
 .footer .sig{font-size:26px}
 .copy{font-family:var(--mono);font-size:11px;color:var(--muted)}
 
+/* ============ WHATSAPP ============ */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:50;display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;border-radius:999px;background:#25D366;color:#fff;font-weight:600;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.wa-float:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 34px rgba(37,211,102,.35)}
+.wa-float svg{width:26px;height:26px;flex:0 0 26px}
+.wa-float span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s ease}
+.wa-float:hover span,.wa-float:focus-visible span{max-width:120px}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #25D366;animation:wa-ping 2.4s ease-out infinite;pointer-events:none}
+@keyframes wa-ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+.menu-open .wa-float{display:none}
+
 /* ============ LIGHTBOX ============ */
 .lightbox{position:fixed;inset:0;z-index:100;background:rgba(5,5,6,.94);display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px)}
 .lightbox.open{display:flex}
@@ -280,6 +290,7 @@ a.cert-item:hover{transform:translateY(-3px);border-color:var(--accent)}
   .contact-grid{grid-template-columns:1fr;gap:32px}
   .footer{margin-top:-56px;flex-direction:column;text-align:center}
   .marquee-track{font-size:24px;gap:40px}
+  .wa-float{right:16px;bottom:16px;height:52px;padding:0 13px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
